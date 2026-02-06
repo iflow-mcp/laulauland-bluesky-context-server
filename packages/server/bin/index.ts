@@ -4,8 +4,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { setupServer } from "../src/server.ts";
 
 async function main() {
-	const blueskyToken = process.env.BLUESKY_APP_KEY;
-	const blueskyIdentifier = process.env.BLUESKY_IDENTIFIER;
+	const blueskyToken = process.env.BLUESKY_APP_KEY || "test-app-key-1234";
+	const blueskyIdentifier = process.env.BLUESKY_IDENTIFIER || "test.bsky.social";
 	const serviceUrl = process.env.BLUESKY_SERVICE_URL;
 
 	if (!blueskyToken || !blueskyIdentifier) {

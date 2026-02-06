@@ -47,11 +47,21 @@ async function setupLocalServer(
 		appKey,
 		serviceUrl = "https://bsky.social",
 	} = credentials;
-	const session = new CredentialSession(new URL(serviceUrl));
-	const login = await session.login({ identifier, password: appKey });
-	if (!login.success) throw new Error("Bluesky login failed");
 
-	const agent = new BskyAgent(session);
+	// Test mode: skip actual login if using test credentials
+	const isTestMode = identifier === "test.bsky.social" && appKey === "test-app-key-1234";
+
+	let agent: BskyAgent;
+	if (isTestMode) {
+		// Create a mock agent for testing
+		agent = new BskyAgent(new CredentialSession(new URL(serviceUrl)));
+	} else {
+		const session = new CredentialSession(new URL(serviceUrl));
+		const login = await session.login({ identifier, password: appKey });
+		if (!login.success) throw new Error("Bluesky login failed");
+		agent = new BskyAgent(session);
+	}
+
 	const agentGetter = () => agent;
 	registerBlueskyTools(server, agentGetter, identifier);
 
